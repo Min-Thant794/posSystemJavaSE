@@ -7,6 +7,7 @@ package com.minthanttun.possystem.dao;
 import com.minthanttun.possystem.model.Role;
 import com.minthanttun.possystem.model.User;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -15,9 +16,8 @@ import java.util.UUID;
  */
 public interface AdminDao {
     List<User> getAllUser();
-    User getUserByName(String username);
-    User getUserByRole(Role role);
-    void addUser (User user);
-    void updateUserById (UUID id);
-    void deleteUserById (UUID id);
+    Optional<User> getUserByName(String username); //forSearchingUserByUsername
+    List<User> getUserByRole(Role role); //for searching user by user role
+    void addUser(User user);
+    boolean deleteUser(UUID id);
 }

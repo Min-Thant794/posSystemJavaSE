@@ -11,13 +11,18 @@ import com.minthanttun.possystem.service.UserService;
 import java.util.List;
 import java.util.UUID;
 import com.minthanttun.possystem.dao.AdminDao;
+import com.minthanttun.possystem.dao.UserDao;
+import com.minthanttun.possystem.dao.impl.UserDaoImpl;
+import com.minthanttun.possystem.dto.UserResponse;
+import com.minthanttun.possystem.exception.UserNotFoundException;
 
 /**
  *
  * @author minthanttun
  */
 public class UserServiceImpl implements UserService {
-    public AdminDao adminDao = new AdminDaoImpl();
+    private AdminDao adminDao = new AdminDaoImpl();
+    private UserDao userDao = new UserDaoImpl();
 
     @Override
     public List<User> getAllUser() {
@@ -26,32 +31,32 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User getUserByName(String username) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return this.adminDao.getUserByName(username).orElseThrow(() -> new UserNotFoundException());
     }
 
     @Override
-    public User getUserByRole(Role role) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public List<User> getUserByRole(Role role) {
+        return this.adminDao.getUserByRole(role);
     }
 
     @Override
     public void addUser(User user) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        this.adminDao.addUser(user);
     }
 
     @Override
-    public void updateUser(User user) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public boolean updateUser(UUID id, String username, String email, String password) {
+        return this.userDao.updateUser(id, username, email, password);
     }
 
     @Override
-    public void deleteUserById(UUID id) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public boolean deleteUserById(UUID id) {
+        return this.adminDao.deleteUser(id);
     }
 
-    //user
+    //for both roles
     @Override
-    public User getUser() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public UserResponse getMyProfile(UUID id) {
+        return this.userDao.getMyProfile(id).orElseThrow(() -> new UserNotFoundException());
     }
 }

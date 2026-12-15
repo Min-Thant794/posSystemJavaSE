@@ -14,13 +14,16 @@ import com.minthanttun.possystem.dao.AdminDao;
 import com.minthanttun.possystem.dao.UserDao;
 import com.minthanttun.possystem.dao.impl.UserDaoImpl;
 import com.minthanttun.possystem.dto.UserResponse;
+import com.minthanttun.possystem.exception.UserAlreadyExistException;
 import com.minthanttun.possystem.exception.UserNotFoundException;
+import com.minthanttun.possystem.model.Status;
+import com.minthanttun.possystem.service.AdminService;
 
 /**
  *
  * @author minthanttun
  */
-public class UserServiceImpl implements UserService {
+public class UserServiceImpl implements UserService, AdminService {
     private AdminDao adminDao = new AdminDaoImpl();
     private UserDao userDao = new UserDaoImpl();
 
@@ -31,6 +34,9 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User getUserByName(String username) {
+        if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException("Username cannot be empty");
+        }
         return this.adminDao.getUserByName(username).orElseThrow(() -> new UserNotFoundException());
     }
 
@@ -41,12 +47,28 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void addUser(User user) {
-        this.adminDao.addUser(user);
+        boolean isExist = userDao.isUserExist(user.username(), user.email());
+        
+        if (isExist) {
+            throw new UserAlreadyExistException();
+        } else {
+            this.adminDao.addUser(user);
+        }
+    }
+    
+    @Override
+    public void approveUser(UUID id, Status status) {
+        this.adminDao.approveUser(id, status);
+    }
+    
+    @Override
+    public void updateUser(User user) {
+        this.adminDao.updateUser(user);
     }
 
     @Override
-    public boolean updateUser(UUID id, String username, String email, String password) {
-        return this.userDao.updateUser(id, username, email, password);
+    public boolean updateMyProfile(UUID id, String username, String email, String password) {
+        return this.userDao.updateMyProfile(id, username, email, password);
     }
 
     @Override

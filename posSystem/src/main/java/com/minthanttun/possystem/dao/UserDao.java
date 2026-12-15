@@ -13,6 +13,9 @@ import java.util.UUID;
  * @author minthanttun
  */
 public interface UserDao {
+    boolean login(LoginDao loginDao);
+    boolean isUserExist(String username, String email);
+    void register(RegisterDao registerDao);
     Optional<UserResponse> getMyProfile(UUID id);
-    boolean updateUser(UUID id, String username, String email, String password);
+    boolean updateMyProfile(UUID id, String username, String email, String password);
 }

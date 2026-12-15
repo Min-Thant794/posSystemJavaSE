@@ -90,7 +90,7 @@ public class AdminDaoImpl implements AdminDao {
     @Override
     public void addUser(User user) {
         String sql = "INSERT INTO " + tableName + " (username, email, password_hash, role, status) " +
-                "VALUES(?, ?, ?, ?, ?);";
+                "VALUES(?, ?, SHA2(?, 256), ?, ?);";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
             sqlStatement.setString(1, user.username());
@@ -102,6 +102,47 @@ public class AdminDaoImpl implements AdminDao {
             sqlStatement.executeUpdate();
         } catch(SQLException e) {
             throw new RuntimeException("Failed to add user", e);
+        }
+    }
+    
+    @Override
+    public void approveUser(UUID id, Status status) {
+        String sql = "UPDATE " + tableName + "\n" +
+                "SET status = ?" + "\n" +
+                "WHERE id = UUID_TO_BIN(?);";
+        
+        String statusStr = status.toString();
+        
+        try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
+            sqlStatement.setString(1, statusStr);
+            sqlStatement.setString(2, id.toString());
+            
+            sqlStatement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    @Override
+    public void updateUser(User user) {
+        String sql = "UPDATE " + tableName + "\n" +
+                "SET username = ?, email = ?, password_hash = SHA2(?, 256), role = ?, status = ?" + "\n" +
+                "WHERE id = UUID_TO_BIN(?);";
+        
+        String roleStr = user.role().name();
+        String statusStr = user.status().name();
+        
+        try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
+            sqlStatement.setString(1, user.username());
+            sqlStatement.setString(2, user.email());
+            sqlStatement.setString(3, user.password_hash());
+            sqlStatement.setString(4, roleStr);
+            sqlStatement.setString(5, statusStr);
+            sqlStatement.setObject(6, user.id().toString());
+            
+            sqlStatement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
     }
     

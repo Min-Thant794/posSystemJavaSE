@@ -4,10 +4,15 @@
  */
 package com.minthanttun.possystem;
 
+import com.minthanttun.possystem.dao.LoginDao;
+import com.minthanttun.possystem.dao.RegisterDao;
 import com.minthanttun.possystem.model.Role;
 import com.minthanttun.possystem.model.Status;
 import com.minthanttun.possystem.model.User;
+import com.minthanttun.possystem.service.AdminService;
+import com.minthanttun.possystem.service.AuthService;
 import com.minthanttun.possystem.service.UserService;
+import com.minthanttun.possystem.service.impl.AuthServiceImpl;
 import com.minthanttun.possystem.service.impl.UserServiceImpl;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,53 +25,75 @@ import java.util.UUID;
 public class CrudTest {
     public static void main(String[] args) {
         UserService userService = new UserServiceImpl();
+        AuthService authService = new AuthServiceImpl();
+        AdminService adminService = new UserServiceImpl();
         List<User> users = new ArrayList<>();
+        
+        /*
+        //loginUser()
+        System.out.println("Login user:");
+        LoginDao loginDao = new LoginDao("dummy2", "password");
+        boolean isLoginSuccess = authService.login(loginDao);
+        if (isLoginSuccess) {
+            System.out.println("Login success");
+        } else {
+            System.out.println("Failed to login");
+        }
+        System.out.println("====================");
+        
+        //registerUser()
+        System.out.println("Register user:");
+        RegisterDao registerDao = new RegisterDao("dummy2", "dummy2@gmail.com", "password");
+        authService.register(registerDao);
+        System.out.println("====================");
+        */
         
         //getAllUser()
         System.out.println("get all user: ");
-        users = userService.getAllUser();
+        users = adminService.getAllUser();
         users.forEach(System.out::println);
-        
+
         //getUserByName()
         System.out.println("get user by name: ");
-        String testUser = userService.getUserByName("testUser2").toString();
-        System.out.println("textUser: " + testUser);
+        String testUser = adminService.getUserByName("dummy2").toString();
+        System.out.println("get user by name: " + testUser);
+        System.out.println("===================");
         
         //getUserByRole()
         System.out.println("get user by role: ");
-        String role = "ADMIN";
+        String role = "USER";
         Role toRole = Role.valueOf(role);
-        users = userService.getUserByRole(toRole);
+        users = adminService.getUserByRole(toRole);
         users.forEach(System.out::println);
-        
+        System.out.println("===================");
+    
         //addUser()
-        System.out.println("add user: ");
-        String strStatus = "Pending";
-        Status status = Status.valueOf(strStatus);
-        User user = new User("testUser3", "testuser3@gmail.com", "password", toRole, status);
-        userService.addUser(user);
-        System.out.println("=================");
+//        System.out.println("add user: ");
+//        String strStatus = "Approved";
+//        Status status = Status.valueOf(strStatus);
+//        Role userRole = Role.valueOf("USER");
+//        User user = new User("dummy", "dummy@gmail.com", "password", userRole, status);
+//        userService.addUser(user);
+//        System.out.println("===================");
 
         //getUser() (for both roles)
         //2f27eff0-f792-11f1-b443-6ba1e69e651d
-//        System.out.println("get user info: ");
-//        String strId = "f8b991cc-f713-11f1-b443-6ba1e69e651d";
-//        UUID id = UUID.fromString(strId);
-//        //System.out.println("id: " + id);
-//        String userInfo = userService.getMyProfile(id).toString();
-//        if (userInfo == null) {
-//            System.out.println("user doesn't exist");
-//        } else {
-//            System.out.println("getUser(): " + userInfo);
-//        }
+        System.out.println("get user info: ");
+        String strId = "cc7f85e4-f85d-11f1-b443-6ba1e69e651d";
+        UUID id = UUID.fromString(strId);
+        //System.out.println("id: " + id);
+        String userInfo = userService.getMyProfile(id).toString();
+        System.out.println("getUser(): " + userInfo);
+        System.out.println("=====================");
         
         //update user()
-//        String username = "testUserUpdated";
-//        String email = "testupdated@gmail.com";
-//        String password = "updatedPassword";
-//        userService.updateUser(id, username, email, password);
-//        userInfo = userService.getUser(id).toString();
-//        System.out.println("getUser() after updated: " + userInfo);
+        String username = "updatedDummy";
+        String email = "updateddummy@gmail.com";
+        String password = "updatedPassword";
+        userService.updateMyProfile(id, username, email, password);
+        userInfo = userService.getMyProfile(id).toString();
+        System.out.println("getUser() after updated: " + userInfo);
+        System.out.println("======================");
         
         //delete user()
 //        System.out.println("Delete user: ");

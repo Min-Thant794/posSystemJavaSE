@@ -5,6 +5,7 @@
 package com.minthanttun.possystem.ui;
 
 import com.minthanttun.possystem.model.User;
+import com.minthanttun.possystem.service.AdminService;
 import com.minthanttun.possystem.service.UserService;
 import com.minthanttun.possystem.service.impl.UserServiceImpl;
 import java.util.List;
@@ -18,6 +19,7 @@ public class MainFrame extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrame.class.getName());
     private UserService userService = new UserServiceImpl();
+    private AdminService adminService = new UserServiceImpl();
 
     /**
      * Creates new form MainFrame
@@ -31,7 +33,7 @@ public class MainFrame extends javax.swing.JFrame {
         DefaultTableModel model = (DefaultTableModel) this.tblUsers.getModel();
         model.setRowCount(0);
         
-        List<User> users = this.userService.getAllUser();
+        List<User> users = this.adminService.getAllUser();
         
         for (User user : users) {
             Object[] row = new Object[8];

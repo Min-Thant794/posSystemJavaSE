@@ -5,9 +5,6 @@
 package com.minthanttun.possystem.service;
 
 import com.minthanttun.possystem.dto.UserResponse;
-import com.minthanttun.possystem.model.Role;
-import com.minthanttun.possystem.model.User;
-import java.util.List;
 import java.util.UUID;
 
 /**
@@ -15,13 +12,6 @@ import java.util.UUID;
  * @author minthanttun
  */
 public interface UserService {
-    List<User> getAllUser();
-    User getUserByName(String username);
-    List<User> getUserByRole(Role role);
-    void addUser (User user);
-    boolean updateUser (UUID id, String username, String email, String password);
-    boolean deleteUserById (UUID id);
-    
-    //for both roles
+    boolean updateMyProfile (UUID id, String username, String email, String password);
     UserResponse getMyProfile(UUID id);
 }

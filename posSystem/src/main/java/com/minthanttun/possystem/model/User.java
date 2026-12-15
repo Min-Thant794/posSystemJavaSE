@@ -5,6 +5,7 @@
 package com.minthanttun.possystem.model;
 
 import java.time.LocalDateTime;
+import java.util.Locale;
 import java.util.UUID;
 
 /**
@@ -23,6 +24,10 @@ public record User(
         ) {
     
     public User(String username, String email, String password_hash, Role role, Status status) {
+        if (email != null) {
+            email = email.toLowerCase(Locale.ROOT);
+        }
+        
         this(null, username, email, password_hash, role, status, null, null);
     }
 }

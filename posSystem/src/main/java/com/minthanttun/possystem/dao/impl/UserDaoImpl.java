@@ -5,6 +5,8 @@
 package com.minthanttun.possystem.dao.impl;
 
 import com.minthanttun.possystem.dao.Dao;
+import com.minthanttun.possystem.dao.LoginDao;
+import com.minthanttun.possystem.dao.RegisterDao;
 import com.minthanttun.possystem.dao.UserDao;
 import com.minthanttun.possystem.dto.UserResponse;
 import java.sql.Connection;
@@ -23,6 +25,67 @@ public class UserDaoImpl implements UserDao {
     private final Connection connection = Dao.getSingleton().getConnection();
     private final String tableName = "users";
     private UserResponse userResponse;
+    
+    @Override
+    public boolean login(LoginDao loginDao) {
+        boolean isLoginSuccess = false;
+        
+        String sql = "SELECT id, username, email FROM " + tableName + "\n" +
+                "WHERE username = ? AND password_hash = SHA2(?,256)";
+        
+        try(PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
+            sqlStatement.setString(1, loginDao.username());
+            sqlStatement.setString(2, loginDao.password_hash());
+            
+            try (ResultSet resultSet = sqlStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    isLoginSuccess = true;
+                }
+            }
+        } catch(SQLException e) {
+            e.printStackTrace();
+        }
+        
+        return isLoginSuccess;
+    }
+    
+    @Override
+    public boolean isUserExist(String username, String email) {
+        boolean isExist = false;
+        String sql = "SELECT 1 FROM " + tableName + "\n" +
+                "WHERE username = ? OR email = ?;";
+        
+        try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
+            sqlStatement.setString(1, username);
+            sqlStatement.setString(2, email);
+            
+            try (ResultSet resultSet = sqlStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    isExist = true;
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        
+        return isExist;
+    }
+    
+    @Override
+    public void register(RegisterDao registerDao) {
+        String sql = "INSERT INTO " + tableName + "(username, email, password_hash)" + "\n" +
+                "VALUES(?, ?, SHA2(?, 256))";
+        
+        try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
+            sqlStatement.setString(1, registerDao.username());
+            sqlStatement.setString(2, registerDao.email());
+            sqlStatement.setString(3, registerDao.password());
+            
+            sqlStatement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 
     @Override
     public Optional<UserResponse> getMyProfile(UUID id) {
@@ -50,14 +113,14 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
-    public boolean updateUser(UUID id, String username, String email, String password) {
+    public boolean updateMyProfile(UUID id, String username, String email, String password) {
         String sql = "UPDATE " + tableName + "\n" +
                 "SET username = ?, email = ?, password_hash = ?\n" +
                 "WHERE id = UUID_TO_BIN(?);";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
             sqlStatement.setString(1, username);
-            sqlStatement.setString(2, email);
+            sqlStatement.setString(2, email.toLowerCase());
             sqlStatement.setString(3, password);
             sqlStatement.setString(4, id.toString());
             

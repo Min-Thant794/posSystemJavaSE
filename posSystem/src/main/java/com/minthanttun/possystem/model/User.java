@@ -22,12 +22,9 @@ public record User(
         LocalDateTime created_at,
         LocalDateTime updated_at
         ) {
-    
-    public User(String username, String email, String password_hash, Role role, Status status) {
+    public User {
         if (email != null) {
             email = email.toLowerCase(Locale.ROOT);
         }
-        
-        this(null, username, email, password_hash, role, status, null, null);
     }
 }

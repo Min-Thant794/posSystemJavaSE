@@ -8,6 +8,7 @@ import com.minthanttun.possystem.dao.CategoryDao;
 import com.minthanttun.possystem.dao.impl.CategoryDaoImpl;
 import com.minthanttun.possystem.dto.CategoryResponse;
 import com.minthanttun.possystem.exception.CategoryAlreadyExistException;
+import com.minthanttun.possystem.exception.CategoryNotFoundException;
 import com.minthanttun.possystem.model.Category;
 import com.minthanttun.possystem.service.CategoryService;
 import java.util.List;
@@ -36,12 +37,20 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public void updateCategory(Category category) {
-        this.categoryDao.updateCategory(category);
+        if (!categoryDao.isCategoryExist(category.id())) {
+            throw new CategoryNotFoundException();
+        } else {
+            this.categoryDao.updateCategory(category);
+        }
     }
 
     @Override
     public void deleteCategory(int id) {
-        this.categoryDao.deleteCategory(id);
+        if (!categoryDao.isCategoryExist(id)) {
+            throw new CategoryNotFoundException();
+        } else {
+            this.categoryDao.deleteCategory(id);
+        }
     }
     
 }

@@ -5,10 +5,13 @@
 package com.minthanttun.possystem.dao.impl;
 
 import com.minthanttun.possystem.dao.Dao;
-import com.minthanttun.possystem.dao.LoginDao;
-import com.minthanttun.possystem.dao.RegisterDao;
+import com.minthanttun.possystem.dao.LoginReqDao;
+import com.minthanttun.possystem.dao.RegisterReqDao;
 import com.minthanttun.possystem.dao.UserDao;
+import com.minthanttun.possystem.dto.LoginResponse;
 import com.minthanttun.possystem.dto.UserResponse;
+import com.minthanttun.possystem.model.Role;
+import com.minthanttun.possystem.model.User;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -25,12 +28,11 @@ public class UserDaoImpl implements UserDao {
     private final Connection connection = Dao.getSingleton().getConnection();
     private final String tableName = "users";
     private UserResponse userResponse;
+    private LoginResponse loginResponse;
     
     @Override
-    public boolean login(LoginDao loginDao) {
-        boolean isLoginSuccess = false;
-        
-        String sql = "SELECT id, username, email FROM " + tableName + "\n" +
+    public LoginResponse login(LoginReqDao loginDao) {
+        String sql = "SELECT id, username, role FROM " + tableName + "\n" +
                 "WHERE username = ? AND password_hash = SHA2(?,256)";
         
         try(PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
@@ -39,40 +41,32 @@ public class UserDaoImpl implements UserDao {
             
             try (ResultSet resultSet = sqlStatement.executeQuery()) {
                 if (resultSet.next()) {
-                    isLoginSuccess = true;
+                    UUID id = resultSet.getObject("id", UUID.class);
+                    String username = resultSet.getString("username");
+                    String roleStr = resultSet.getString("role");
+                    Role role = Role.valueOf(roleStr);
+                    loginResponse = new LoginResponse(id, username, role);
                 }
             }
         } catch(SQLException e) {
             e.printStackTrace();
         }
         
-        return isLoginSuccess;
+        return loginResponse;
     }
     
     @Override
-    public boolean isUserExist(String username, String email) {
-        boolean isExist = false;
-        String sql = "SELECT 1 FROM " + tableName + "\n" +
-                "WHERE username = ? OR email = ?;";
-        
-        try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
-            sqlStatement.setString(1, username);
-            sqlStatement.setString(2, email);
-            
-            try (ResultSet resultSet = sqlStatement.executeQuery()) {
-                if (resultSet.next()) {
-                    isExist = true;
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        
-        return isExist;
+    public boolean isUserExist(String username) {
+        return isUserExistBy("username", username);
     }
     
     @Override
-    public void register(RegisterDao registerDao) {
+    public boolean isUserExist(UUID id) {
+        return isUserExistBy("username", id);
+    }
+    
+    @Override
+    public void register(RegisterReqDao registerDao) {
         String sql = "INSERT INTO " + tableName + "(username, email, password_hash)" + "\n" +
                 "VALUES(?, ?, SHA2(?, 256))";
         
@@ -113,20 +107,42 @@ public class UserDaoImpl implements UserDao {
     }
 
     @Override
-    public boolean updateMyProfile(UUID id, String username, String email, String password) {
+    public boolean updateMyProfile(User user) {
         String sql = "UPDATE " + tableName + "\n" +
                 "SET username = ?, email = ?, password_hash = ?\n" +
                 "WHERE id = UUID_TO_BIN(?);";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
-            sqlStatement.setString(1, username);
-            sqlStatement.setString(2, email.toLowerCase());
-            sqlStatement.setString(3, password);
-            sqlStatement.setString(4, id.toString());
+            sqlStatement.setString(1, user.username());
+            sqlStatement.setString(2, user.email().toLowerCase());
+            sqlStatement.setString(3, user.password_hash());
+            sqlStatement.setObject(4, user.id());
             
             return sqlStatement.executeUpdate() > 0;
         } catch (SQLException e) {
             throw new RuntimeException("Failed to update user", e);
+        }
+    }
+    
+    private boolean isUserExistBy(String columnName, Object value) {
+        String sql;
+        if (value instanceof UUID) {
+            sql = "SELECT 1 FROM " + tableName + "\n" +
+                "WHERE " + columnName + " = UUID_TO_BIN(?);";
+        } else {
+            sql = "SELECT 1 FROM " + tableName + "\n" +
+                "WHERE " + columnName + " = ?;";
+        }
+        
+        try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
+            sqlStatement.setObject(1, value);
+            
+            try (ResultSet resultSet = sqlStatement.executeQuery()) {
+                return resultSet.next();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
         }
     }
 

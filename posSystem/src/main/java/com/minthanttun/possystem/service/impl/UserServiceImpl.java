@@ -14,18 +14,20 @@ import com.minthanttun.possystem.dao.AdminDao;
 import com.minthanttun.possystem.dao.UserDao;
 import com.minthanttun.possystem.dao.impl.UserDaoImpl;
 import com.minthanttun.possystem.dto.UserResponse;
+import com.minthanttun.possystem.exception.InvalidRoleException;
 import com.minthanttun.possystem.exception.UserAlreadyExistException;
 import com.minthanttun.possystem.exception.UserNotFoundException;
 import com.minthanttun.possystem.model.Status;
 import com.minthanttun.possystem.service.AdminService;
+import com.minthanttun.possystem.session.SessionManager;
 
 /**
  *
  * @author minthanttun
  */
 public class UserServiceImpl implements UserService, AdminService {
-    private AdminDao adminDao = new AdminDaoImpl();
-    private UserDao userDao = new UserDaoImpl();
+    private final AdminDao adminDao = new AdminDaoImpl();
+    private final UserDao userDao = new UserDaoImpl();
 
     @Override
     public List<User> getAllUser() {
@@ -42,41 +44,69 @@ public class UserServiceImpl implements UserService, AdminService {
 
     @Override
     public List<User> getUserByRole(Role role) {
-        return this.adminDao.getUserByRole(role);
+        if (!SessionManager.getCurrentUser().isAdmin()) {
+            throw new InvalidRoleException();
+        } else {
+            return this.adminDao.getUserByRole(role);
+        }
     }
 
     @Override
     public void addUser(User user) {
-        boolean isExist = userDao.isUserExist(user.username(), user.email());
+        boolean isExist = userDao.isUserExist(user.username());
         
-        if (isExist) {
-            throw new UserAlreadyExistException();
+        if (!SessionManager.getCurrentUser().isAdmin()) {
+            throw new InvalidRoleException();
         } else {
-            this.adminDao.addUser(user);
+            if (isExist) {
+                throw new UserAlreadyExistException();
+            } else {
+                this.adminDao.addUser(user);
+            }
         }
     }
     
     @Override
     public void approveUser(UUID id, Status status) {
-        this.adminDao.approveUser(id, status);
+        if (!SessionManager.getCurrentUser().isAdmin()) {
+            throw new InvalidRoleException();
+        } else {
+            this.adminDao.approveUser(id, status);
+        }
     }
     
     @Override
     public void updateUser(User user) {
-        this.adminDao.updateUser(user);
-    }
-
-    @Override
-    public boolean updateMyProfile(UUID id, String username, String email, String password) {
-        return this.userDao.updateMyProfile(id, username, email, password);
+        if (!SessionManager.getCurrentUser().isAdmin()) {
+            throw new InvalidRoleException();
+        } else {
+            this.adminDao.updateUser(user);
+        }
     }
 
     @Override
     public boolean deleteUserById(UUID id) {
-        return this.adminDao.deleteUser(id);
+        if (!SessionManager.getCurrentUser().isAdmin()) {
+            throw new InvalidRoleException();
+        } else {
+            if (!userDao.isUserExist(id)) {
+                throw new UserNotFoundException();
+            } else {
+                return this.adminDao.deleteUser(id);
+            }
+        }
     }
 
     //for both roles
+    @Override
+    public boolean updateMyProfile(User user) {
+        if (!userDao.isUserExist(user.id())) {
+            throw new UserNotFoundException();
+        } else {
+            return this.userDao.updateMyProfile(user);
+        }
+    }
+    
     @Override
     public UserResponse getMyProfile(UUID id) {
         return this.userDao.getMyProfile(id).orElseThrow(() -> new UserNotFoundException());

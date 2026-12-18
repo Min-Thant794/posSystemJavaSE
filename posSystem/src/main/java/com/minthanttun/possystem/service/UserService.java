@@ -5,6 +5,7 @@
 package com.minthanttun.possystem.service;
 
 import com.minthanttun.possystem.dto.UserResponse;
+import com.minthanttun.possystem.model.User;
 import java.util.UUID;
 
 /**
@@ -12,6 +13,6 @@ import java.util.UUID;
  * @author minthanttun
  */
 public interface UserService {
-    boolean updateMyProfile (UUID id, String username, String email, String password);
+    boolean updateMyProfile (User user);
     UserResponse getMyProfile(UUID id);
 }

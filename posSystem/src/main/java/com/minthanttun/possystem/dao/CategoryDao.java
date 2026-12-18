@@ -15,6 +15,7 @@ import java.util.List;
 public interface CategoryDao {
     List<CategoryResponse> getAllCategory();
     boolean isCategoryExist(String name);
+    boolean isCategoryExist(int id);
     void addCategory(Category category);
     void updateCategory(Category category);
     void deleteCategory(int id);

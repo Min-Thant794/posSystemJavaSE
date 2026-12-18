@@ -4,11 +4,13 @@
  */
 package com.minthanttun.possystem;
 
-import com.minthanttun.possystem.dao.LoginDao;
-import com.minthanttun.possystem.dao.RegisterDao;
+import com.minthanttun.possystem.dao.LoginReqDao;
+import com.minthanttun.possystem.dao.RegisterReqDao;
 import com.minthanttun.possystem.dto.CategoryResponse;
 import com.minthanttun.possystem.dto.ItemResponse;
+import com.minthanttun.possystem.dto.LoginResponse;
 import com.minthanttun.possystem.model.Category;
+import com.minthanttun.possystem.model.Item;
 import com.minthanttun.possystem.model.Role;
 import com.minthanttun.possystem.model.Status;
 import com.minthanttun.possystem.model.User;
@@ -21,6 +23,10 @@ import com.minthanttun.possystem.service.impl.AuthServiceImpl;
 import com.minthanttun.possystem.service.impl.CategoryServiceImpl;
 import com.minthanttun.possystem.service.impl.ItemServiceImpl;
 import com.minthanttun.possystem.service.impl.UserServiceImpl;
+import com.minthanttun.possystem.session.SessionManager;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -30,7 +36,7 @@ import java.util.UUID;
  * @author minthanttun
  */
 public class CrudTest {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         UserService userService = new UserServiceImpl();
         AuthService authService = new AuthServiceImpl();
         AdminService adminService = new UserServiceImpl();
@@ -38,6 +44,18 @@ public class CrudTest {
         List<User> users = new ArrayList<>();
         List<CategoryResponse> categories = new ArrayList<>();
         ItemService itemService = new ItemServiceImpl();
+        
+        System.out.println("Login user:");
+        LoginReqDao loginDao = new LoginReqDao("dummy454", "password");
+        LoginResponse loginResponse = authService.login(loginDao);
+        if (loginResponse != null) {
+            System.out.println("Login success");
+            System.out.println(SessionManager.getCurrentUser());
+        } else {
+            System.out.println("Failed to login");
+            throw new RuntimeException("Failed to login");
+        }
+        System.out.println("====================");
         
         /*
         //loginUser()
@@ -112,10 +130,10 @@ public class CrudTest {
         
         //category
         //get all categories
-        System.out.println("Get all categories");
-        categories = categoryService.getAllCategory();
-        categories.forEach(System.out::println);
-        System.out.println("==================");
+//        System.out.println("Get all categories");
+//        categories = categoryService.getAllCategory();
+//        categories.forEach(System.out::println);
+//        System.out.println("==================");
         
         //add category
 //        System.out.println("Add category");
@@ -135,11 +153,50 @@ public class CrudTest {
 //        categoryService.deleteCategory(id);
 //        System.out.println("==================");
 
+        /*
         //item
         //get all items
         System.out.println("Get all items:");
         List<ItemResponse> items = new ArrayList<>();
         items = itemService.getAllItem();
         items.forEach(System.out::println);
+        System.out.println("===================");
+        
+        //add item
+        System.out.println("Add item:");
+        int categoryId = 2;
+        String itemCode = "SNK-001";
+        String name = "Sea Salt Kettle Chips 150g";
+        String description = "Crunchy thick-cut potato chips seasoned with sea salt.";
+        int quantity = 60;
+        double price = 2.75;
+        
+        Path file = Path.of("/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/chips.jpeg");
+        byte[] image = Files.readAllBytes(file);
+        Item item = new Item(0L, categoryId, itemCode, name, description, quantity, price, image);
+        //itemService.addItem(item);
+        System.out.println("===================");
+        
+        //update item
+        System.out.println("Update item:");
+        Long itemId = 13L;
+        categoryId = 3;
+        itemCode = "DRY-001";
+        name = "Fresh Whole Milk 1L";
+        description = "Pasteurized full-cream cow milk.";
+        quantity = 55;
+        price = 2.60;
+        file = Path.of("/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/freshMilk.jpg");
+        image = Files.readAllBytes(file);
+        item = new Item(itemId, categoryId, itemCode, name, description, quantity, price, image);
+        //itemService.updateItem(item);
+        System.out.println("====================");
+        
+        //delete item
+        System.out.println("Delete item:");
+        itemId = 10L;
+        //itemService.deleteItem(itemId);
+        System.out.println("====================");
+        */
     }
 }

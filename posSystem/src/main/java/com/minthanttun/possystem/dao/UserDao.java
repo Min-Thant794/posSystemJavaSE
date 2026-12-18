@@ -4,7 +4,9 @@
  */
 package com.minthanttun.possystem.dao;
 
+import com.minthanttun.possystem.dto.LoginResponse;
 import com.minthanttun.possystem.dto.UserResponse;
+import com.minthanttun.possystem.model.User;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -13,9 +15,10 @@ import java.util.UUID;
  * @author minthanttun
  */
 public interface UserDao {
-    boolean login(LoginDao loginDao);
-    boolean isUserExist(String username, String email);
-    void register(RegisterDao registerDao);
+    LoginResponse login(LoginReqDao loginDao);
+    boolean isUserExist(String username);
+    boolean isUserExist(UUID id);
+    void register(RegisterReqDao registerDao);
     Optional<UserResponse> getMyProfile(UUID id);
-    boolean updateMyProfile(UUID id, String username, String email, String password);
+    boolean updateMyProfile(User user);
 }

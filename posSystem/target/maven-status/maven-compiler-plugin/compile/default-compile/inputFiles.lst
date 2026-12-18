@@ -4,8 +4,8 @@
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dao/CategoryDao.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dao/Dao.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dao/ItemDao.java
-/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dao/LoginDao.java
-/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dao/RegisterDao.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dao/LoginReqDao.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dao/RegisterReqDao.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dao/UserDao.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dao/impl/AdminDaoImpl.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dao/impl/CategoryDaoImpl.java
@@ -13,8 +13,15 @@
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dao/impl/UserDaoImpl.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dto/CategoryResponse.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dto/ItemResponse.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dto/LoginResponse.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/dto/UserResponse.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/CategoryAlreadyExistException.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/CategoryNotFoundException.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/InvalidRoleException.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/ItemAlreadyExistException.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/ItemNotFoundException.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/LoginReqException.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/LoginResException.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/UserAlreadyExistException.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/UserNotFoundException.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/model/Category.java
@@ -31,4 +38,6 @@
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/service/impl/CategoryServiceImpl.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/service/impl/ItemServiceImpl.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/service/impl/UserServiceImpl.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/session/SessionManager.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/session/UserSession.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/ui/MainFrame.java

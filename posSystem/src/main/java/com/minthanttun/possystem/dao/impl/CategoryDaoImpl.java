@@ -27,24 +27,12 @@ public class CategoryDaoImpl implements CategoryDao {
     
     @Override
     public boolean isCategoryExist(String name) {
-        boolean isExist = false;
-        
-        String sql = "SELECT 1 FROM " + tableName + "\n" +
-                "WHERE name = ?;";
-        
-        try(PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
-            sqlStatement.setString(1, name);
-            
-            try (ResultSet resultSet = sqlStatement.executeQuery()) {
-                if (resultSet.next()) {
-                    isExist = true;
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        
-        return isExist;
+        return isCategoryExistBy("name", name);
+    }
+    
+    @Override
+    public boolean isCategoryExist(int id) {
+        return isCategoryExistBy("id", id);
     }
 
     @Override
@@ -121,4 +109,19 @@ public class CategoryDaoImpl implements CategoryDao {
         return new CategoryResponse(id, name, shortDescription, createdAt, updatedAt);
     }
     
+    private boolean isCategoryExistBy(String columnName, Object value) {
+        String sql = "SELECT 1 FROM " + tableName + "\n" +
+                "WHERE " + columnName + " = ?;";
+        
+        try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
+            sqlStatement.setObject(1, value);
+            
+            try (ResultSet resultSet = sqlStatement.executeQuery()) {
+                return resultSet.next();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

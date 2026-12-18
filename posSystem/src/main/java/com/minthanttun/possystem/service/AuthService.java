@@ -4,14 +4,15 @@
  */
 package com.minthanttun.possystem.service;
 
-import com.minthanttun.possystem.dao.LoginDao;
-import com.minthanttun.possystem.dao.RegisterDao;
+import com.minthanttun.possystem.dao.LoginReqDao;
+import com.minthanttun.possystem.dao.RegisterReqDao;
+import com.minthanttun.possystem.dto.LoginResponse;
 
 /**
  *
  * @author minthanttun
  */
 public interface AuthService {
-    boolean login(LoginDao loginDao);
-    void register(RegisterDao registerDao);
+    LoginResponse login(LoginReqDao loginDao);
+    void register(RegisterReqDao registerDao);
 }

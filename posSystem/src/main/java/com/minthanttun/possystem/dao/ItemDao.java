@@ -5,6 +5,7 @@
 package com.minthanttun.possystem.dao;
 
 import com.minthanttun.possystem.dto.ItemResponse;
+import com.minthanttun.possystem.model.Item;
 import java.util.List;
 
 /**
@@ -13,4 +14,9 @@ import java.util.List;
  */
 public interface ItemDao {
     List<ItemResponse> getAllItem();
+    boolean isItemExist(String name);
+    boolean isItemExist(Long id);
+    void addItem(Item item);
+    void updateItem(Item item);
+    void deleteItem(Long id);
 }

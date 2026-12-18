@@ -4,27 +4,22 @@
  */
 package com.minthanttun.possystem.dao;
 
-import java.util.regex.Pattern;
-
 /**
  *
  * @author minthanttun
  */
-public record RegisterDao(
+public record LoginReqDao(
         String username,
-        String email,
-        String password
+        String password_hash
         ) {
     
-    public static final Pattern EMAIL_PATTERN = Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$");
-    
-    public RegisterDao{
+    public LoginReqDao {
         if (username == null || username.isBlank()) {
             throw new IllegalArgumentException("username cannot be empty.");
         }
         
-        if (email == null || !EMAIL_PATTERN.matcher(email).matches()) {
-            throw new IllegalArgumentException("Invalid email format");
+        if (password_hash == null || password_hash.isBlank()) {
+            throw new IllegalArgumentException("password cannot be empty.");
         }
     }
 }

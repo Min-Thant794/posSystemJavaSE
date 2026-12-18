@@ -5,6 +5,7 @@
 package com.minthanttun.possystem.service;
 
 import com.minthanttun.possystem.dto.ItemResponse;
+import com.minthanttun.possystem.model.Item;
 import java.util.List;
 
 /**
@@ -13,4 +14,7 @@ import java.util.List;
  */
 public interface ItemService {
     List<ItemResponse> getAllItem();
+    void addItem(Item item);
+    void updateItem(Item item);
+    void deleteItem(Long id);
 }

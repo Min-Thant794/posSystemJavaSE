@@ -4,12 +4,17 @@
  */
 package com.minthanttun.possystem.service.impl;
 
-import com.minthanttun.possystem.dao.LoginDao;
-import com.minthanttun.possystem.dao.RegisterDao;
+import com.minthanttun.possystem.dao.LoginReqDao;
+import com.minthanttun.possystem.dao.RegisterReqDao;
 import com.minthanttun.possystem.dao.UserDao;
 import com.minthanttun.possystem.dao.impl.UserDaoImpl;
+import com.minthanttun.possystem.dto.LoginResponse;
+import com.minthanttun.possystem.exception.LoginReqException;
+import com.minthanttun.possystem.exception.LoginResException;
 import com.minthanttun.possystem.exception.UserAlreadyExistException;
 import com.minthanttun.possystem.service.AuthService;
+import com.minthanttun.possystem.session.SessionManager;
+import com.minthanttun.possystem.session.UserSession;
 
 /**
  *
@@ -20,13 +25,26 @@ public class AuthServiceImpl implements AuthService {
     private UserDao userDao = new UserDaoImpl();
 
     @Override
-    public boolean login(LoginDao loginDao) {
-        return this.userDao.login(loginDao);
+    public LoginResponse login(LoginReqDao loginDao) {
+        if (loginDao == null) {
+            throw new LoginReqException();
+        }
+        
+        LoginResponse loginResponse = userDao.login(loginDao);
+        
+        if (loginResponse == null) {
+            throw new LoginResException();
+        }
+        
+        UserSession session = new UserSession(loginResponse.id(), loginResponse.username(), loginResponse.role());
+        SessionManager.login(session);
+        
+        return loginResponse;
     }
 
     @Override
-    public void register(RegisterDao registerDao) {
-        boolean isExist = this.userDao.isUserExist(registerDao.username(), registerDao.email());
+    public void register(RegisterReqDao registerDao) {
+        boolean isExist = this.userDao.isUserExist(registerDao.username());
         
         if (isExist) {
             throw new UserAlreadyExistException();

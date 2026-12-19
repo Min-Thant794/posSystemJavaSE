@@ -10,6 +10,7 @@ import com.minthanttun.possystem.dao.impl.ItemDaoImpl;
 import com.minthanttun.possystem.dto.ItemResponse;
 import com.minthanttun.possystem.exception.ItemAlreadyExistException;
 import com.minthanttun.possystem.model.Item;
+import com.minthanttun.possystem.security.AuthorizationGuard;
 import com.minthanttun.possystem.service.ItemService;
 import java.util.List;
 
@@ -23,11 +24,15 @@ public class ItemServiceImpl implements ItemService {
 
     @Override
     public List<ItemResponse> getAllItem() {
+        AuthorizationGuard.requireLogin();
+        
         return this.itemDao.getAllItem();
     }
 
     @Override
     public void addItem(Item item) {
+        AuthorizationGuard.requireAdmin();
+        
         if (itemDao.isItemExist(item.name())) {
             throw new ItemAlreadyExistException();
         } else {
@@ -37,6 +42,8 @@ public class ItemServiceImpl implements ItemService {
 
     @Override
     public void updateItem(Item item) {
+        AuthorizationGuard.requireAdmin();
+        
         if (!itemDao.isItemExist(item.id())) {
             throw new ItemNotFoundException();
         } else {
@@ -46,6 +53,8 @@ public class ItemServiceImpl implements ItemService {
 
     @Override
     public void deleteItem(Long id) {
+        AuthorizationGuard.requireAdmin();
+        
         if (!itemDao.isItemExist(id)) {
             throw new ItemNotFoundException();
         } else {

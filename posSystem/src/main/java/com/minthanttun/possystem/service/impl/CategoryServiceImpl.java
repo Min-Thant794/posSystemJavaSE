@@ -10,6 +10,7 @@ import com.minthanttun.possystem.dto.CategoryResponse;
 import com.minthanttun.possystem.exception.CategoryAlreadyExistException;
 import com.minthanttun.possystem.exception.CategoryNotFoundException;
 import com.minthanttun.possystem.model.Category;
+import com.minthanttun.possystem.security.AuthorizationGuard;
 import com.minthanttun.possystem.service.CategoryService;
 import java.util.List;
 
@@ -19,38 +20,46 @@ import java.util.List;
  */
 public class CategoryServiceImpl implements CategoryService {
     
-    private CategoryDao categoryDao = new CategoryDaoImpl();
+    private final CategoryDao categoryDao = new CategoryDaoImpl();
 
     @Override
     public List<CategoryResponse> getAllCategory() {
+        AuthorizationGuard.requireLogin();
+        
         return categoryDao.getAllCategory();
     }
 
     @Override
     public void addCategory(Category category) {
+        AuthorizationGuard.requireAdmin();
+        
         if (categoryDao.isCategoryExist(category.name())) {
             throw new CategoryAlreadyExistException();
-        } else {
-            this.categoryDao.addCategory(category);
         }
+        
+        this.categoryDao.addCategory(category);
     }
 
     @Override
     public void updateCategory(Category category) {
+        AuthorizationGuard.requireAdmin();
+        
         if (!categoryDao.isCategoryExist(category.id())) {
             throw new CategoryNotFoundException();
-        } else {
-            this.categoryDao.updateCategory(category);
         }
+        
+            this.categoryDao.updateCategory(category);
     }
 
     @Override
     public void deleteCategory(int id) {
+        AuthorizationGuard.requireAdmin();
+        
         if (!categoryDao.isCategoryExist(id)) {
             throw new CategoryNotFoundException();
-        } else {
-            this.categoryDao.deleteCategory(id);
         }
+        
+        this.categoryDao.deleteCategory(id);
     }
     
 }

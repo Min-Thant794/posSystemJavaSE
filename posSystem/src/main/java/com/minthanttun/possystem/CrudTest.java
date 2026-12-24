@@ -45,17 +45,22 @@ public class CrudTest {
         List<CategoryResponse> categories = new ArrayList<>();
         ItemService itemService = new ItemServiceImpl();
         
+        /*
         System.out.println("Login user:");
-        LoginReqDao loginDao = new LoginReqDao("dummy454", "password");
+        LoginReqDao loginDao = new LoginReqDao("dummy2", "password");
         LoginResponse loginResponse = authService.login(loginDao);
         if (loginResponse != null) {
             System.out.println("Login success");
-            System.out.println(SessionManager.getCurrentUser());
+            //System.out.println(SessionManager.getCurrentUser());
         } else {
             System.out.println("Failed to login");
             throw new RuntimeException("Failed to login");
         }
         System.out.println("====================");
+        
+        boolean isAdmin = SessionManager.getCurrentUser().isAdmin();
+        System.out.println("isAdmin: " + isAdmin);
+        */
         
         /*
         //loginUser()

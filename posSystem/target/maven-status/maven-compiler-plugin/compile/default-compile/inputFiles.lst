@@ -22,6 +22,7 @@
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/ItemNotFoundException.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/LoginReqException.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/LoginResException.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/UnauthorizedException.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/UserAlreadyExistException.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/exception/UserNotFoundException.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/model/Category.java
@@ -29,6 +30,7 @@
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/model/Role.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/model/Status.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/model/User.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/security/AuthorizationGuard.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/service/AdminService.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/service/AuthService.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/service/CategoryService.java
@@ -40,4 +42,9 @@
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/service/impl/UserServiceImpl.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/session/SessionManager.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/session/UserSession.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/ui/AdminDashboard.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/ui/ItemGrid.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/ui/Login.java
 /Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/ui/MainFrame.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/ui/Register.java
+/Users/minthanttun/JAVA/posSystemJavaSEProject/posSystem/src/main/java/com/minthanttun/possystem/ui/Test.java

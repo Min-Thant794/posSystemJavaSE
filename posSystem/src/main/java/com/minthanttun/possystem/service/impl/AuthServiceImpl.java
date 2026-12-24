@@ -25,12 +25,12 @@ public class AuthServiceImpl implements AuthService {
     private UserDao userDao = new UserDaoImpl();
 
     @Override
-    public LoginResponse login(LoginReqDao loginDao) {
-        if (loginDao == null) {
+    public LoginResponse login(LoginReqDao loginReqDao) {
+        if (loginReqDao == null) {
             throw new LoginReqException();
         }
         
-        LoginResponse loginResponse = userDao.login(loginDao);
+        LoginResponse loginResponse = userDao.login(loginReqDao);
         
         if (loginResponse == null) {
             throw new LoginResException();

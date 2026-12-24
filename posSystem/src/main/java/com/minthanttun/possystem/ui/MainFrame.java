@@ -4,12 +4,25 @@
  */
 package com.minthanttun.possystem.ui;
 
-import com.minthanttun.possystem.model.User;
-import com.minthanttun.possystem.service.AdminService;
-import com.minthanttun.possystem.service.UserService;
-import com.minthanttun.possystem.service.impl.UserServiceImpl;
+import com.minthanttun.possystem.dto.CategoryResponse;
+import com.minthanttun.possystem.dto.ItemResponse;
+import com.minthanttun.possystem.service.CategoryService;
+import com.minthanttun.possystem.service.ItemService;
+import com.minthanttun.possystem.service.impl.CategoryServiceImpl;
+import com.minthanttun.possystem.service.impl.ItemServiceImpl;
+import java.awt.Image;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
-import javax.swing.table.DefaultTableModel;
+import java.util.Objects;
+import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTabbedPane;
+import javax.swing.SwingConstants;
 
 /**
  *
@@ -18,36 +31,86 @@ import javax.swing.table.DefaultTableModel;
 public class MainFrame extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrame.class.getName());
-    private UserService userService = new UserServiceImpl();
-    private AdminService adminService = new UserServiceImpl();
+    private final CategoryService categoryService = new CategoryServiceImpl();
+    private final ItemService itemService = new ItemServiceImpl();
 
     /**
      * Creates new form MainFrame
      */
     public MainFrame() {
         initComponents();
-        this.getAllUsers();
+        
+        alignAllTabs(this.tpMainFrame, SwingConstants.LEFT, 135);
+        this.tpMainFrame.setUI(new javax.swing.plaf.basic.BasicTabbedPaneUI() {
+            @Override
+            protected void paintContentBorder(java.awt.Graphics g, int tabPlacement, int selectedIndex) {
+                
+            }
+        });
+        
+        this.readImage();
+        this.loadCategoryTabs();
+        this.displayItems();
     }
     
-    void getAllUsers() {
-        DefaultTableModel model = (DefaultTableModel) this.tblUsers.getModel();
-        model.setRowCount(0);
+    private void readImage() {
+        Path filePath = Path.of("src/main/java/com/minthanttun/possystem/resources/images/shoppingCart.png");
         
-        List<User> users = this.adminService.getAllUser();
-        
-        for (User user : users) {
-            Object[] row = new Object[8];
-            row[0] = user.id();
-            row[1] = user.username();
-            row[2] = user.email();
-            row[3] = user.password_hash();
-            row[4] = user.role();
-            row[5] = user.status();
-            row[6] = user.created_at();
-            row[7] = user.updated_at();
+        try (var inputStream = Files.newInputStream(filePath)) {
+            BufferedImage originalImage = ImageIO.read(inputStream);
             
-            model.addRow(row);
+            if (originalImage == null) {
+                throw new IOException("Unsupported image or invalid image");
+            }
+            
+            Image scaledImage = originalImage.getScaledInstance(45, 45, Image.SCALE_SMOOTH);
+            this.btnCheckOrders.setIcon(new ImageIcon(scaledImage));
+        } catch (IOException e) {
+            e.printStackTrace();
         }
+    }
+    
+    private void alignAllTabs(JTabbedPane tabbedPane, int alignment, int tabWidth) {
+        for (int i = 0; i < tabbedPane.getTabCount(); i++) {
+            JLabel label = new JLabel(tabbedPane.getTitleAt(i));
+            label.setHorizontalAlignment(alignment);
+            label.setPreferredSize(new java.awt.Dimension(tabWidth, 25));
+            label.setFont(tabbedPane.getFont());
+
+            tabbedPane.setTabComponentAt(i, label);
+        }
+    }
+    
+    private void loadCategoryTabs() {
+        List<CategoryResponse> categories = categoryService.getAllCategory();
+        List<ItemResponse> items = itemService.getAllItem();
+
+        for (CategoryResponse category : categories) {
+            List<ItemResponse> filtered = items.stream()
+                    .filter(item -> Objects.equals(category.id(), item.category_id()))
+                    .toList();
+
+            javax.swing.JTable table = new javax.swing.JTable();
+            ItemGrid.show(table, filtered, 5, this::addToCart);
+
+            JPanel panel = new JPanel(new java.awt.BorderLayout());
+            panel.add(new javax.swing.JScrollPane(table), java.awt.BorderLayout.CENTER);
+
+            this.tpCatItems.addTab(category.name(), panel);
+        }
+    }
+    
+    private void displayItems() {
+        int maxColumn = 4;
+        List<ItemResponse> items = this.itemService.getAllItem();
+
+        ItemGrid.show(this.tblItems, items, maxColumn, item -> {
+        });
+        this.jScrollPane1.setColumnHeaderView(null);
+    }
+    
+    private void addToCart(ItemResponse item) {
+        System.out.println("Item response: " + item);
     }
 
     /**
@@ -59,41 +122,209 @@ public class MainFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        tpMainFrame = new javax.swing.JTabbedPane();
+        tHome = new javax.swing.JPanel();
+        lblCategory = new javax.swing.JLabel();
+        tpCatItems = new javax.swing.JTabbedPane();
+        jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblUsers = new javax.swing.JTable();
+        tblItems = new javax.swing.JTable();
+        tCart = new javax.swing.JPanel();
+        tMyOrders = new javax.swing.JPanel();
+        tProfile = new javax.swing.JPanel();
+        jPanel1 = new javax.swing.JPanel();
+        lblLogo = new javax.swing.JLabel();
+        lblWelcome = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        btnCheckOrders = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("POS SYSTEM");
-        setBackground(new java.awt.Color(255, 255, 255));
+        setBackground(new java.awt.Color(204, 204, 204));
         setPreferredSize(new java.awt.Dimension(1024, 768));
         setSize(new java.awt.Dimension(1024, 768));
 
-        tblUsers.setModel(new javax.swing.table.DefaultTableModel(
+        tpMainFrame.setForeground(java.awt.SystemColor.controlShadow);
+        tpMainFrame.setTabPlacement(javax.swing.JTabbedPane.LEFT);
+        tpMainFrame.setAlignmentX(1.0F);
+        tpMainFrame.setAlignmentY(1.0F);
+        tpMainFrame.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        tpMainFrame.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        tpMainFrame.setMinimumSize(new java.awt.Dimension(175, 100));
+        tpMainFrame.setSize(new java.awt.Dimension(175, 100));
+
+        lblCategory.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
+        lblCategory.setForeground(java.awt.SystemColor.activeCaptionText);
+        lblCategory.setText("Categories");
+
+        tpCatItems.setForeground(java.awt.SystemColor.controlShadow);
+        tpCatItems.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        tpCatItems.setMinimumSize(new java.awt.Dimension(880, 135));
+        tpCatItems.setPreferredSize(new java.awt.Dimension(880, 100));
+        tpCatItems.setSize(new java.awt.Dimension(880, 100));
+
+        tblItems.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "ID", "Username", "Email", "Password", "Role", "Status", "Created At", "Updated At"
+
             }
         ));
-        tblUsers.setPreferredSize(new java.awt.Dimension(1024, 768));
-        jScrollPane1.setViewportView(tblUsers);
+        tblItems.setMaximumSize(new java.awt.Dimension(880, 0));
+        tblItems.setMinimumSize(new java.awt.Dimension(880, 0));
+        tblItems.setPreferredSize(new java.awt.Dimension(880, 0));
+        tblItems.setSize(new java.awt.Dimension(880, 80));
+        jScrollPane1.setViewportView(tblItems);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 883, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 580, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        tpCatItems.addTab("All", jPanel2);
+
+        javax.swing.GroupLayout tHomeLayout = new javax.swing.GroupLayout(tHome);
+        tHome.setLayout(tHomeLayout);
+        tHomeLayout.setHorizontalGroup(
+            tHomeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(tHomeLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(tHomeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblCategory)
+                    .addComponent(tpCatItems, javax.swing.GroupLayout.DEFAULT_SIZE, 895, Short.MAX_VALUE))
+                .addGap(16, 16, 16))
+        );
+        tHomeLayout.setVerticalGroup(
+            tHomeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(tHomeLayout.createSequentialGroup()
+                .addComponent(lblCategory)
+                .addGap(18, 18, 18)
+                .addComponent(tpCatItems, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        tpMainFrame.addTab("Home", tHome);
+
+        javax.swing.GroupLayout tCartLayout = new javax.swing.GroupLayout(tCart);
+        tCart.setLayout(tCartLayout);
+        tCartLayout.setHorizontalGroup(
+            tCartLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 917, Short.MAX_VALUE)
+        );
+        tCartLayout.setVerticalGroup(
+            tCartLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 670, Short.MAX_VALUE)
+        );
+
+        tpMainFrame.addTab("Cart", tCart);
+
+        javax.swing.GroupLayout tMyOrdersLayout = new javax.swing.GroupLayout(tMyOrders);
+        tMyOrders.setLayout(tMyOrdersLayout);
+        tMyOrdersLayout.setHorizontalGroup(
+            tMyOrdersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 917, Short.MAX_VALUE)
+        );
+        tMyOrdersLayout.setVerticalGroup(
+            tMyOrdersLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 670, Short.MAX_VALUE)
+        );
+
+        tpMainFrame.addTab("My Orders", tMyOrders);
+
+        javax.swing.GroupLayout tProfileLayout = new javax.swing.GroupLayout(tProfile);
+        tProfile.setLayout(tProfileLayout);
+        tProfileLayout.setHorizontalGroup(
+            tProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 917, Short.MAX_VALUE)
+        );
+        tProfileLayout.setVerticalGroup(
+            tProfileLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 670, Short.MAX_VALUE)
+        );
+
+        tpMainFrame.addTab("Profile", tProfile);
+
+        jPanel1.setBackground(new java.awt.Color(6, 0, 64));
+        jPanel1.setPreferredSize(new java.awt.Dimension(54, 110));
+        jPanel1.setSize(new java.awt.Dimension(100, 110));
+
+        lblLogo.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        lblLogo.setForeground(java.awt.SystemColor.activeCaption);
+        lblLogo.setText("POS System");
+
+        lblWelcome.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblWelcome.setForeground(java.awt.SystemColor.activeCaption);
+        lblWelcome.setText("Welcome, Customer!");
+
+        jLabel1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel1.setForeground(java.awt.SystemColor.activeCaption);
+        jLabel1.setText("Find your favourite items and place an order");
+
+        btnCheckOrders.setBackground(new java.awt.Color(6, 0, 64));
+        btnCheckOrders.setBorder(null);
+        btnCheckOrders.setBorderPainted(false);
+        btnCheckOrders.setMaximumSize(new java.awt.Dimension(45, 45));
+        btnCheckOrders.setMinimumSize(new java.awt.Dimension(45, 45));
+        btnCheckOrders.setPreferredSize(new java.awt.Dimension(45, 45));
+        btnCheckOrders.setSize(new java.awt.Dimension(45, 4));
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblLogo)
+                .addGap(65, 65, 65)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel1)
+                    .addComponent(lblWelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 281, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnCheckOrders, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(29, 29, 29))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(btnCheckOrders, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblWelcome)
+                            .addComponent(lblLogo))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel1)))
+                .addContainerGap(29, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 983, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(21, Short.MAX_VALUE))
+            .addComponent(tpMainFrame, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1024, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(376, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(tpMainFrame, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -126,7 +357,20 @@ public class MainFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCheckOrders;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tblUsers;
+    private javax.swing.JLabel lblCategory;
+    private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblWelcome;
+    private javax.swing.JPanel tCart;
+    private javax.swing.JPanel tHome;
+    private javax.swing.JPanel tMyOrders;
+    private javax.swing.JPanel tProfile;
+    private javax.swing.JTable tblItems;
+    private javax.swing.JTabbedPane tpCatItems;
+    private javax.swing.JTabbedPane tpMainFrame;
     // End of variables declaration//GEN-END:variables
 }

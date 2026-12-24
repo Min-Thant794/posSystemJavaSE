@@ -13,6 +13,6 @@ import com.minthanttun.possystem.dto.LoginResponse;
  * @author minthanttun
  */
 public interface AuthService {
-    LoginResponse login(LoginReqDao loginDao);
+    LoginResponse login(LoginReqDao loginReqDao);
     void register(RegisterReqDao registerDao);
 }

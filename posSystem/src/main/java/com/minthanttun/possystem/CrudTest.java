@@ -12,7 +12,7 @@ import com.minthanttun.possystem.dto.LoginResponse;
 import com.minthanttun.possystem.model.Category;
 import com.minthanttun.possystem.model.Item;
 import com.minthanttun.possystem.model.Role;
-import com.minthanttun.possystem.model.Status;
+import com.minthanttun.possystem.model.UserStatus;
 import com.minthanttun.possystem.model.User;
 import com.minthanttun.possystem.service.AdminService;
 import com.minthanttun.possystem.service.AuthService;

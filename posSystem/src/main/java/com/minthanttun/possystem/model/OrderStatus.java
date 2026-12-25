@@ -8,8 +8,9 @@ package com.minthanttun.possystem.model;
  *
  * @author minthanttun
  */
-public enum Status {
+public enum OrderStatus {
     Pending,
-    Approved,
-    Rejected
+    Paid,
+    Cancelled,
+    Refunded
 }

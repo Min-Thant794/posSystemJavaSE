@@ -16,7 +16,7 @@ import com.minthanttun.possystem.dao.impl.UserDaoImpl;
 import com.minthanttun.possystem.dto.UserResponse;
 import com.minthanttun.possystem.exception.UserAlreadyExistException;
 import com.minthanttun.possystem.exception.UserNotFoundException;
-import com.minthanttun.possystem.model.Status;
+import com.minthanttun.possystem.model.UserStatus;
 import com.minthanttun.possystem.security.AuthorizationGuard;
 import com.minthanttun.possystem.service.AdminService;
 
@@ -66,7 +66,7 @@ public class UserServiceImpl implements UserService, AdminService {
     }
     
     @Override
-    public void approveUser(UUID id, Status status) {
+    public void approveUser(UUID id, UserStatus status) {
         AuthorizationGuard.requireAdmin();
         
         this.adminDao.approveUser(id, status);

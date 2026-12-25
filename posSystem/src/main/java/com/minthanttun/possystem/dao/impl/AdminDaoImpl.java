@@ -6,7 +6,7 @@ package com.minthanttun.possystem.dao.impl;
 
 import com.minthanttun.possystem.dao.Dao;
 import com.minthanttun.possystem.model.Role;
-import com.minthanttun.possystem.model.Status;
+import com.minthanttun.possystem.model.UserStatus;
 import com.minthanttun.possystem.model.User;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -89,8 +89,8 @@ public class AdminDaoImpl implements AdminDao {
 
     @Override
     public void addUser(User user) {
-        String sql = "INSERT INTO " + tableName + " (username, email, password_hash, role, status) " +
-                "VALUES(?, ?, SHA2(?, 256), ?, ?);";
+        String sql = "INSERT INTO " + tableName + " (username, email, password_hash, role, status, created_at) " +
+                "VALUES(?, ?, SHA2(?, 256), ?, ?, NOW());";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
             sqlStatement.setString(1, user.username());
@@ -106,7 +106,7 @@ public class AdminDaoImpl implements AdminDao {
     }
     
     @Override
-    public void approveUser(UUID id, Status status) {
+    public void approveUser(UUID id, UserStatus status) {
         String sql = "UPDATE " + tableName + "\n" +
                 "SET status = ?" + "\n" +
                 "WHERE id = UUID_TO_BIN(?);";
@@ -169,7 +169,7 @@ public class AdminDaoImpl implements AdminDao {
         Role role = Role.valueOf(roleStr.toUpperCase());
 
         String statusStr = resultSet.getString("status");
-        Status status = Status.valueOf(statusStr);
+        UserStatus status = UserStatus.valueOf(statusStr);
 
         LocalDateTime createdAt = resultSet.getObject("created_at", LocalDateTime.class);
         LocalDateTime updatedAt = resultSet.getObject("updated_at", LocalDateTime.class);

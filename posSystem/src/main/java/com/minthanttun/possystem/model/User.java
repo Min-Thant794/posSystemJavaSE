@@ -18,7 +18,7 @@ public record User(
         String email,
         String password_hash,
         Role role,
-        Status status,
+        UserStatus status,
         LocalDateTime created_at,
         LocalDateTime updated_at
         ) {

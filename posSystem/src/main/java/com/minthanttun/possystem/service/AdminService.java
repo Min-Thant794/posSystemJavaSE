@@ -5,7 +5,7 @@
 package com.minthanttun.possystem.service;
 
 import com.minthanttun.possystem.model.Role;
-import com.minthanttun.possystem.model.Status;
+import com.minthanttun.possystem.model.UserStatus;
 import com.minthanttun.possystem.model.User;
 import java.util.List;
 import java.util.UUID;
@@ -19,7 +19,7 @@ public interface AdminService {
     User getUserByName(String username);
     List<User> getUserByRole(Role role);
     void addUser(User user);
-    void approveUser(UUID id, Status status);
+    void approveUser(UUID id, UserStatus status);
     void updateUser(User user);
     boolean deleteUserById (UUID id);
 }

@@ -67,8 +67,8 @@ public class UserDaoImpl implements UserDao {
     
     @Override
     public void register(RegisterReqDao registerDao) {
-        String sql = "INSERT INTO " + tableName + "(username, email, password_hash)" + "\n" +
-                "VALUES(?, ?, SHA2(?, 256))";
+        String sql = "INSERT INTO " + tableName + "(username, email, password_hash, created_at)" + "\n" +
+                "VALUES(?, ?, SHA2(?, 256), NOW())";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
             sqlStatement.setString(1, registerDao.username());
@@ -109,7 +109,7 @@ public class UserDaoImpl implements UserDao {
     @Override
     public boolean updateMyProfile(User user) {
         String sql = "UPDATE " + tableName + "\n" +
-                "SET username = ?, email = ?, password_hash = ?\n" +
+                "SET username = ?, email = ?, password_hash = ?, updated_at = NOW()\n" +
                 "WHERE id = UUID_TO_BIN(?);";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {

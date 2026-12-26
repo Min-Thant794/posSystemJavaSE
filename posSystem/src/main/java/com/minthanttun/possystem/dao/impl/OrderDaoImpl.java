@@ -50,7 +50,7 @@ public class OrderDaoImpl implements OrderDao {
     @Override
     public Optional <OrderResponse> getMyOrder(UUID id) {
         String sql = "SELECT * FROM " + tableName + "\n" +
-                "WHERE id = ?;";
+                "WHERE id = UUID_TO_BIN(?);";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
             sqlStatement.setObject(1, id);
@@ -71,7 +71,7 @@ public class OrderDaoImpl implements OrderDao {
     @Override
     public void addOrder(Order order) {
         String sql = "INSERT INTO " + tableName + " (user_id, total_amount, created_at)" + "\n" +
-                "VALUES (?, ?, NOW());";
+                "VALUES (UUID_TO_BIN(?), ?, NOW());";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
             sqlStatement.setObject(1, order.user_id());
@@ -86,12 +86,31 @@ public class OrderDaoImpl implements OrderDao {
     @Override
     public void updateOrder(Order order) {
         String sql = "UPDATE " + tableName + "\n" +
-                "SET status = ?";
+                "SET status = ?" + "\n" +
+                "WHERE id = UUID_TO_BIN(?);";
+        
+        try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
+            sqlStatement.setObject(1, order.status());
+            sqlStatement.setObject(2, order.id());
+            
+            sqlStatement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void deleteOrder(UUID id) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String sql = "DELETE FROM " + tableName + "\n" +
+                "WHERE id = UUID_TO_BIN(?);";
+        
+        try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
+            sqlStatement.setObject(1, id);
+            
+            sqlStatement.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
     
     OrderResponse mapOrders(ResultSet resultSet) throws SQLException {

@@ -53,10 +53,10 @@ public class OrderDaoImpl implements OrderDao {
                 "WHERE id = UUID_TO_BIN(?);";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
-            sqlStatement.setObject(1, id);
+            sqlStatement.setString(1, id.toString());
             
             try (ResultSet resultSet = sqlStatement.executeQuery()) {
-                while (resultSet.next()) {
+                if(resultSet.next()) {
                     OrderResponse order = mapOrders(resultSet);
                     return Optional.of(order);
                 }
@@ -71,10 +71,10 @@ public class OrderDaoImpl implements OrderDao {
     @Override
     public void addOrder(Order order) {
         String sql = "INSERT INTO " + tableName + " (user_id, total_amount, created_at)" + "\n" +
-                "VALUES (UUID_TO_BIN(?), ?, NOW());";
+                "VALUES (UUID_TO_BIN(?), ?, NOW())";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
-            sqlStatement.setObject(1, order.user_id());
+            sqlStatement.setString(1, order.user_id().toString());
             sqlStatement.setDouble(2, order.total_amount());
             
             sqlStatement.executeUpdate();
@@ -91,7 +91,7 @@ public class OrderDaoImpl implements OrderDao {
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
             sqlStatement.setObject(1, order.status());
-            sqlStatement.setObject(2, order.id());
+            sqlStatement.setString(2, order.id().toString());
             
             sqlStatement.executeUpdate();
         } catch (SQLException e) {
@@ -105,7 +105,7 @@ public class OrderDaoImpl implements OrderDao {
                 "WHERE id = UUID_TO_BIN(?);";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
-            sqlStatement.setObject(1, id);
+            sqlStatement.setString(1, id.toString());
             
             sqlStatement.executeUpdate();
         } catch (SQLException e) {

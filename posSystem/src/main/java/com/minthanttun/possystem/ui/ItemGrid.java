@@ -8,10 +8,13 @@ import com.minthanttun.possystem.dto.ItemResponse;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -100,6 +103,17 @@ public class ItemGrid {
             price.setFont(new Font("SansSerif", Font.BOLD, 14));
 
             button.setBackground(new Color(37, 99, 235));
+            button.addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseEntered(MouseEvent e) {
+                    button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+                }
+                
+                @Override
+                public void mouseExited(MouseEvent e) {
+                    button.setCursor(Cursor.getDefaultCursor());
+                }
+            });
             button.setForeground(Color.WHITE);
             button.setContentAreaFilled(false);
             button.setOpaque(true);
@@ -166,6 +180,7 @@ public class ItemGrid {
             if (value == null) {
                 return empty;
             }
+            card.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             card.setItem((ItemResponse) value);
             return card;
         }

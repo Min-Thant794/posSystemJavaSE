@@ -33,7 +33,7 @@ public class OrderItemDaoImpl implements OrderItemDao {
                 "WHERE order_id = ?;";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
-            sqlStatement.setObject(1, orderId);
+            sqlStatement.setString(1, orderId.toString());
             
             try (ResultSet resultSet = sqlStatement.executeQuery()) {
                 while (resultSet.next()) {
@@ -62,9 +62,9 @@ public class OrderItemDaoImpl implements OrderItemDao {
                 "VALUES(UUID_TO_BIN(?), ?, ?, ?, ?, NOW());";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
-            sqlStatement.setObject(1, orderItem.order_id());
-            sqlStatement.setObject(2, orderItem.item_id());
-            sqlStatement.setObject(3, orderItem.item_name());
+            sqlStatement.setString(1, orderItem.order_id().toString());
+            sqlStatement.setLong(2, orderItem.item_id());
+            sqlStatement.setString(3, orderItem.item_name());
             sqlStatement.setDouble(4, orderItem.unit_price());
             sqlStatement.setInt(5, orderItem.quantity());
             
@@ -84,7 +84,7 @@ public class OrderItemDaoImpl implements OrderItemDao {
             sqlStatement.setString(1, orderItem.item_name());
             sqlStatement.setDouble(2, orderItem.unit_price());
             sqlStatement.setInt(3, orderItem.quantity());
-            sqlStatement.setObject(4, orderItem.id());
+            sqlStatement.setString(4, orderItem.id().toString());
             
             sqlStatement.executeUpdate();
         } catch (SQLException e) {
@@ -98,7 +98,7 @@ public class OrderItemDaoImpl implements OrderItemDao {
                 "WHERE id = UUID_TO_BIN(?);";
         
         try (PreparedStatement sqlStatement = connection.prepareStatement(sql)) {
-            sqlStatement.setObject(1, id);
+            sqlStatement.setString(1, id.toString());
             
             sqlStatement.executeUpdate();
         } catch (SQLException e) {

@@ -62,7 +62,7 @@ public class UserDaoImpl implements UserDao {
     
     @Override
     public boolean isUserExist(UUID id) {
-        return isUserExistBy("username", id);
+        return isUserExistBy("id", id);
     }
     
     @Override
